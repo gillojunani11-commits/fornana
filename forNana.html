@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>For Nana</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=Lato:wght@300;400&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f5f0eb;font-family:'Lato',sans-serif;min-height:100vh;overflow-x:hidden}
+.page{display:none;min-height:100vh;position:relative;flex-direction:column;align-items:center;justify-content:center;background:#f5f0eb}
+.page.active{display:flex}
+canvas.bg{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.dot-nav{display:flex;gap:6px;justify-content:center;position:absolute;bottom:1.5rem;z-index:2}
+.dot{width:8px;height:8px;border-radius:50%;background:#c9a0b0}
+.dot.on{background:#8b3a52}
+.pill{display:inline-block;background:#8b3a52;color:#fff;font-family:'Lato',sans-serif;font-size:12px;letter-spacing:0.15em;padding:14px 40px;border-radius:40px;border:none;cursor:pointer;text-transform:uppercase;transition:background .2s,transform .15s}
+.pill:hover{background:#7a2e43;transform:scale(1.03)}
+
+/* PAGE 1 */
+#p1 .inner{position:relative;z-index:2;text-align:center;padding:2rem}
+.p1-flowers{font-size:30px;letter-spacing:8px;margin-bottom:1.8rem}
+.p1-txt{font-family:'Playfair Display',serif;font-size:24px;font-style:italic;color:#3d1a2e;line-height:1.6;opacity:0;transition:opacity 1.2s ease}
+.p1-txt.show{opacity:1}
+.p1-bar{width:220px;height:2px;background:#e8d5dc;margin:1.2rem auto 0.4rem}
+.p1-fill{height:100%;background:#8b3a52;width:0%;transition:width .04s linear}
+.p1-sub{font-size:10px;letter-spacing:0.22em;color:#9b6b80;text-transform:uppercase}
+
+/* PAGE 2 */
+#p2 .inner{position:relative;z-index:2;text-align:center;padding:2.5rem 2rem;width:100%;max-width:520px}
+.p2-label{font-size:10px;letter-spacing:0.22em;color:#9b6b80;text-transform:uppercase;margin-bottom:1rem}
+.p2-name{font-family:'Playfair Display',serif;font-size:72px;font-style:italic;font-weight:700;color:#3d1a2e;line-height:1;margin-bottom:1.2rem;opacity:0;transform:translateY(18px);transition:opacity 1.2s ease,transform 1.2s ease}
+.p2-name.show{opacity:1;transform:translateY(0)}
+.p2-tag{font-family:'Playfair Display',serif;font-size:17px;font-style:italic;color:#5c3040;line-height:1.8;margin-bottom:2rem;opacity:0;transition:opacity 1s ease .7s}
+.p2-tag.show{opacity:1}
+.p2-btnwrap{opacity:0;transition:opacity 1s ease 1.1s}
+.p2-btnwrap.show{opacity:1}
+.p2-counter{margin-top:1.8rem;opacity:0;transition:opacity 1s ease 1.4s}
+.p2-counter.show{opacity:1}
+.p2-clabel{font-size:10px;letter-spacing:0.18em;color:#9b6b80;text-transform:uppercase;margin-bottom:0.4rem}
+.p2-cnum{font-family:'Playfair Display',serif;font-size:40px;font-style:italic;color:#3d1a2e}
+
+/* PAGE 3 */
+#p3{justify-content:flex-start;padding-top:2.5rem}
+.p3-inner{position:relative;z-index:2;width:100%;max-width:580px;padding:0 1.5rem 3rem}
+.card{background:#fff;border-radius:12px;border:0.5px solid rgba(139,58,82,0.12);padding:1.3rem 1.6rem;margin-bottom:1rem;opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+.card.show{opacity:1;transform:translateY(0)}
+.c-num{font-size:10px;letter-spacing:0.15em;color:#c9a0b0;margin-bottom:6px}
+.c-main{font-family:'Playfair Display',serif;font-size:18px;font-style:italic;color:#3d1a2e;line-height:1.5;margin-bottom:4px}
+.c-sub{font-size:13px;color:#9b6b80;line-height:1.6;font-weight:300}
+.final-card{background:#fff;border-radius:12px;border:0.5px solid rgba(139,58,82,0.12);padding:1.3rem 1.6rem;margin-bottom:1rem;opacity:0;transition:opacity .8s ease}
+.final-card.show{opacity:1}
+.fc-label{font-size:10px;letter-spacing:0.18em;color:#9b6b80;text-transform:uppercase;margin-bottom:0.8rem}
+.fl{font-family:'Playfair Display',serif;font-size:16px;font-style:italic;color:#3d1a2e;line-height:2.1;opacity:0;transform:translateY(8px);transition:opacity .8s ease,transform .8s ease}
+.fl.show{opacity:1;transform:translateY(0)}
+.p3-btn{text-align:center;padding:1rem 0 1rem;opacity:0;transition:opacity 1s ease}
+.p3-btn.show{opacity:1}
+
+/* PAGE 4 */
+#p4 .inner{position:relative;z-index:2;text-align:center;padding:2.5rem 2rem;max-width:480px}
+.glow{position:absolute;border-radius:50%;pointer-events:none;z-index:1;top:50%;left:50%;transform:translate(-50%,-50%)}
+.g1{width:340px;height:340px;border:1px solid rgba(139,58,82,0.08)}
+.g2{width:240px;height:240px;border:1px solid rgba(139,58,82,0.06)}
+.p4-rose{font-size:44px;margin-bottom:1rem}
+.big-title{font-family:'Playfair Display',serif;font-size:42px;font-style:italic;font-weight:700;color:#3d1a2e;line-height:1.2;margin-bottom:1.2rem}
+.p4-sub{font-family:'Playfair Display',serif;font-size:16px;font-style:italic;color:#5c3040;line-height:1.9;margin-bottom:1.8rem}
+.p4-sig{font-size:14px;color:#9b6b80;margin-bottom:1.5rem;font-style:italic}
+.p4-sig em{font-family:'Playfair Display',serif;font-style:italic;color:#8b3a52}
+
+/* PAGE 5 - meter */
+#p5 .meter-card{position:relative;z-index:2;background:#fff;border-radius:16px;border:0.5px solid rgba(139,58,82,0.12);padding:2.5rem 2rem;text-align:center;max-width:440px;width:90%}
+.m-sci{font-size:10px;letter-spacing:0.2em;color:#9b6b80;text-transform:uppercase;margin-bottom:0.8rem}
+.m-title{font-family:'Playfair Display',serif;font-size:24px;font-style:italic;font-weight:700;color:#3d1a2e;margin-bottom:0.6rem}
+.m-desc{font-size:13px;color:#9b6b80;line-height:1.6;margin-bottom:1.8rem;font-weight:300}
+.m-pct{font-family:'Playfair Display',serif;font-size:76px;font-weight:700;color:#3d1a2e;line-height:1;margin-bottom:1rem;letter-spacing:-2px;min-height:88px}
+.m-barwrap{height:7px;background:#f0e4e8;border-radius:99px;overflow:hidden;margin-bottom:0.7rem}
+.m-bar{height:100%;width:0%;background:linear-gradient(90deg,#8b3a52,#c47fa0);border-radius:99px}
+.m-status{font-size:12px;color:#9b6b80;font-style:italic;margin-bottom:1.2rem;min-height:18px}
+.m-error{display:none;margin-top:0.5rem}
+.m-errtxt{font-size:10px;letter-spacing:0.14em;color:#8b3a52;text-transform:uppercase;margin-bottom:1rem}
+.m-heart{font-size:34px;margin-bottom:0.8rem}
+.m-btitle{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;font-style:italic;color:#3d1a2e;margin-bottom:0.5rem}
+.m-bsub{font-size:13px;color:#9b6b80;margin-bottom:1.5rem;font-weight:300;line-height:1.6}
+.m-overload{font-size:12px;color:#9b6b80;margin-top:1.2rem;font-style:italic;line-height:1.7}
+
+/* PAGE 6 */
+#p6 .inner{position:relative;z-index:2;text-align:center;padding:2.5rem 2rem;max-width:480px}
+.p6-tagline{font-size:14px;font-style:italic;color:#9b6b80;margin-top:1.2rem}
+</style>
+</head>
+<body>
+
+<!-- PAGE 1: LOADING -->
+<div id="p1" class="page active">
+  <canvas class="bg" id="bg1"></canvas>
+  <div class="inner">
+    <div class="p1-flowers">🌹 🌹 🌹</div>
+    <div class="p1-txt" id="p1txt">Something special is loading for you...</div>
+    <div class="p1-bar"><div class="p1-fill" id="p1fill"></div></div>
+    <div class="p1-sub">prepared with love +</div>
+  </div>
+  <div class="dot-nav"><div class="dot on"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+</div>
+
+<!-- PAGE 2: NAME -->
+<div id="p2" class="page">
+  <canvas class="bg" id="bg2"></canvas>
+  <div class="inner">
+    <div class="p2-label">+ a message for you +</div>
+    <div class="p2-name" id="p2name">Nana</div>
+    <div class="p2-tag" id="p2tag">There are things I should have said sooner.<br>This is my attempt.</div>
+    <div class="p2-btnwrap" id="p2btnwrap"><button class="pill" onclick="goTo(3)">READ MY HEART ♥</button></div>
+    <div class="p2-counter" id="p2ctr">
+      <div class="p2-clabel">seconds since I started missing you</div>
+      <div class="p2-cnum" id="missNum">0</div>
+    </div>
+  </div>
+  <div class="dot-nav"><div class="dot"></div><div class="dot on"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+</div>
+
+<!-- PAGE 3: LETTERS -->
+<div id="p3" class="page">
+  <canvas class="bg" id="bg3"></canvas>
+  <div class="p3-inner">
+    <div class="card" id="c0"><div class="c-num">i</div><div class="c-main">I know I hurt you.</div><div class="c-sub">and I hate myself for it more than you know. you never deserved that.</div></div>
+    <div class="card" id="c1"><div class="c-num">ii</div><div class="c-main">You deserved better from me.</div><div class="c-sub">Better patience. Better honesty. Better love. I wasn't always who you needed, and I'm sorry.</div></div>
+    <div class="card" id="c2"><div class="c-num">iii</div><div class="c-main">Even after every fight, my heart still chooses you.</div><div class="c-sub">That part has never been in question. Not once.</div></div>
+    <div class="card" id="c3"><div class="c-num">iv</div><div class="c-main">I miss us.</div><div class="c-sub">The late nights. The laughing at nothing. The version of us that made everything feel safe.</div></div>
+    <div class="card" id="c4"><div class="c-num">v</div><div class="c-main">You are still my favourite person.</div><div class="c-sub">That hasn't changed. It won't.</div></div>
+    <div class="card" id="c5"><div class="c-num">vi</div><div class="c-main">I'm sorry for the pain I caused.</div><div class="c-sub">Not just sorry — you deserved softness, always.</div></div>
+    <div class="card" id="c6"><div class="c-num">vii</div><div class="c-main">I would still choose you in every universe.</div><div class="c-sub">Every single one. Without hesitation. Always you.</div></div>
+    <div class="final-card" id="fcCard">
+      <div class="fc-label">+ one last thing from me...</div>
+      <div class="fl" id="fl0">Lilly Kanna,</div>
+      <div class="fl" id="fl1">I really love you so much.</div>
+      <div class="fl" id="fl2">You are the best thing in my life.</div>
+      <div class="fl" id="fl3">I keep running to you in my sadness and my happiness —</div>
+      <div class="fl" id="fl4">I always need your hugs in every situation.</div>
+      <div class="fl" id="fl5">I'm really sorry for making you upset at times.</div>
+    </div>
+    <div class="p3-btn" id="p3btn"><button class="pill" onclick="goTo(4)">ONE MORE THING... ♥</button></div>
+  </div>
+</div>
+
+<!-- PAGE 4: YOU ARE STILL MY FAVOURITE -->
+<div id="p4" class="page">
+  <canvas class="bg" id="bg4"></canvas>
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div class="inner">
+    <div class="p4-rose">🌹</div>
+    <div class="big-title">You are still<br>my favourite</div>
+    <div class="p4-sub">In every version of this life, in every universe<br>that exists — I would still choose you.</div>
+    <div class="p4-sig">With everything I have. — <em>yours</em></div>
+    <button class="pill" onclick="goTo(5)">FORGIVE ME? ♥</button>
+  </div>
+  <div class="dot-nav"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot on"></div><div class="dot"></div><div class="dot"></div></div>
+</div>
+
+<!-- PAGE 5: FORGIVENESS METER -->
+<div id="p5" class="page">
+  <canvas class="bg" id="bg5"></canvas>
+  <div class="meter-card">
+    <div class="m-sci">+ completely scientific +</div>
+    <div class="m-title">The Forgiveness Meter™</div>
+    <div class="m-desc">Advanced AI is calculating exactly how much<br>you deserve to be forgiven right now...</div>
+    <div class="m-pct" id="mpct">0%</div>
+    <div class="m-barwrap"><div class="m-bar" id="mbar"></div></div>
+    <div class="m-status" id="mstatus">Initialising love sensors...</div>
+    <div class="m-error" id="merror">
+      <div class="m-errtxt">✦ error: too much love detected</div>
+      <div class="m-heart">💔</div>
+      <div class="m-btitle">Cuteness Meter Broken</div>
+      <div class="m-bsub">You are officially 120% more cute<br>than anyone else in the universe.</div>
+      <button class="pill" onclick="goTo(6)">I LOVE YOU ♥</button>
+      <div class="m-overload">✦ System Overload ✦<br>Too much beauty detected. The universe<br>cannot process this much cuteness.</div>
+    </div>
+  </div>
+  <div class="dot-nav"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot on"></div><div class="dot"></div></div>
+</div>
+
+<!-- PAGE 6: ALWAYS MINE -->
+<div id="p6" class="page">
+  <canvas class="bg" id="bg6"></canvas>
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div class="inner">
+    <div class="p4-rose">🌹</div>
+    <div class="big-title">You are still<br>my favourite</div>
+    <div class="p4-sub">In every version of this life, in every universe<br>that exists — I would still choose you.</div>
+    <div class="p4-sig">With everything I have. — <em>yours</em></div>
+    <button class="pill" style="pointer-events:none">♥ ALWAYS MINE ♥</button>
+    <div class="p6-tagline">Always yours. Always. 🌹</div>
+  </div>
+  <div class="dot-nav"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot on"></div></div>
+</div>
+
+<script>
+function drawSwirl(id){
+  const c=document.getElementById(id);if(!c)return;
+  c.width=window.innerWidth;c.height=window.innerHeight;
+  const ctx=c.getContext('2d'),w=c.width,h=c.height,cx=w/2,cy=h/2;
+  ctx.clearRect(0,0,w,h);
+  ctx.strokeStyle='rgba(139,58,82,0.065)';ctx.lineWidth=0.8;
+  for(let i=0;i<60;i++){
+    const r=i*16;ctx.beginPath();
+    for(let a=0;a<Math.PI*6;a+=0.04){
+      const rr=r+a*6,x=cx+rr*Math.cos(a),y=cy+rr*Math.sin(a);
+      a===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+    }
+    ctx.stroke();
+  }
+}
+
+let cur=1;
+function goTo(n){
+  document.getElementById('p'+cur).classList.remove('active');
+  cur=n;
+  const el=document.getElementById('p'+n);
+  el.classList.add('active');
+  drawSwirl('bg'+n);
+  if(n===2)initP2();
+  if(n===3)revealCards();
+  if(n===5)runMeter();
+}
+
+drawSwirl('bg1');
+window.addEventListener('resize',()=>drawSwirl('bg'+cur));
+
+// Page 1 loading bar
+let pp=0;
+const pt=setInterval(()=>{
+  pp++;
+  document.getElementById('p1fill').style.width=pp+'%';
+  if(pp===15)document.getElementById('p1txt').classList.add('show');
+  if(pp>=100){clearInterval(pt);setTimeout(()=>goTo(2),700);}
+},40);
+
+// Page 2
+function initP2(){
+  drawSwirl('bg2');
+  setTimeout(()=>document.getElementById('p2name').classList.add('show'),200);
+  setTimeout(()=>document.getElementById('p2tag').classList.add('show'),900);
+  setTimeout(()=>document.getElementById('p2btnwrap').classList.add('show'),1300);
+  setTimeout(()=>document.getElementById('p2ctr').classList.add('show'),1600);
+  let s=0;
+  setInterval(()=>{const el=document.getElementById('missNum');if(el)el.textContent=++s;},1000);
+}
+
+// Page 3
+function revealCards(){
+  for(let i=0;i<7;i++){
+    (i=>setTimeout(()=>{const el=document.getElementById('c'+i);if(el)el.classList.add('show');},300+i*560))(i);
+  }
+  const d=300+7*560+400;
+  setTimeout(()=>{
+    const fc=document.getElementById('fcCard');if(fc)fc.classList.add('show');
+    ['fl0','fl1','fl2','fl3','fl4','fl5'].forEach((id,i)=>{
+      setTimeout(()=>{const el=document.getElementById(id);if(el)el.classList.add('show');},400+i*780);
+    });
+    setTimeout(()=>{const b=document.getElementById('p3btn');if(b)b.classList.add('show');},400+6*780+500);
+  },d);
+}
+
+// Page 5 meter
+const statuses=['Initialising love sensors...','Scanning emotional wavelengths...','Detecting kindness levels...','Measuring heart capacity...','Calculating forgiveness index...','Processing infinite love data...','WARNING: values exceeding normal range...','CRITICAL: too much love detected...'];
+function runMeter(){
+  let pct=0,si=0;
+  const bar=document.getElementById('mbar'),pEl=document.getElementById('mpct'),sEl=document.getElementById('mstatus'),eEl=document.getElementById('merror');
+  const iv=setInterval(()=>{
+    pct++;
+    bar.style.width=Math.min(pct,100)+'%';
+    pEl.textContent=pct+'%';
+    if(pct%17===0&&si<statuses.length-1){si++;sEl.textContent=statuses[si];}
+    if(pct>=130){
+      clearInterval(iv);
+      pEl.textContent='???%';
+      sEl.textContent='';
+      eEl.style.display='block';
+    }
+  },30);
+}
+</script>
+</body>
+</html>
